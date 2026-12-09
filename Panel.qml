@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -274,7 +275,7 @@ Panel {
   property string feedError: ""
   property bool loadingFeed: false
 
-  readonly property color contentForeground: bar ? bar.barForeground : Color.foreground
+  readonly property color contentForeground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   function switchPanel(direction) {
@@ -668,7 +669,7 @@ Panel {
           anchors.right: parent.right
           height: visible ? loginColumn.implicitHeight + Style.space(16) : 0
           radius: Style.cornerRadius
-          color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+          color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
 
           Column {
             id: loginColumn
@@ -705,7 +706,7 @@ Panel {
               width: parent.width
               visible: root.loginError !== ""
               text: root.loginError
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.caption
               wrapMode: Text.WordWrap
@@ -734,7 +735,7 @@ Panel {
           anchors.right: parent.right
           height: visible ? tabRow.implicitHeight + Style.space(12) : 0
           radius: Style.cornerRadius
-          color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+          color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
 
           Row {
             id: tabRow
@@ -771,7 +772,7 @@ Panel {
           anchors.right: parent.right
           height: visible ? composerColumn.implicitHeight + Style.space(12) : 0
           radius: Style.cornerRadius
-          color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+          color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
 
           Column {
             id: composerColumn
@@ -797,7 +798,7 @@ Panel {
               width: parent.width
               height: Style.space(70)
               radius: Style.cornerRadius
-              color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+              color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
 
               Text {
                 anchors.left: parent.left
@@ -899,7 +900,7 @@ Panel {
                   width: Style.space(56)
                   height: Style.space(56)
                   radius: Style.cornerRadius
-                  color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+                  color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
                   clip: true
 
                   Image {
@@ -916,7 +917,7 @@ Panel {
                     anchors.centerIn: parent
                     visible: modelData.previewUrl === ""
                     text: "!"
-                    color: Color.urgent
+                    color: Commons.Color.urgent
                     font.family: root.contentFontFamily
                     font.pixelSize: Style.font.body
                   }
@@ -930,7 +931,7 @@ Panel {
                     fontSize: Style.font.body
                     iconText: ""
                     tooltipText: "Remove image"
-                    hoverColor: Color.urgent
+                    hoverColor: Commons.Color.urgent
                     foreground: root.contentForeground
                     fontFamily: root.contentFontFamily
                     onClicked: root.removeMedia(mediaThumb.modelData)
@@ -956,7 +957,7 @@ Panel {
                       anchors.centerIn: parent
                       text: (modelData.description || "") !== "" ? "ALT" : "+ALT"
                       color: (modelData.description || "") !== ""
-                        ? Color.accent
+                        ? Commons.Color.accent
                         : root.contentForeground
                       font.family: root.contentFontFamily
                       font.pixelSize: Style.font.caption - 2
@@ -979,7 +980,7 @@ Panel {
                     radius: Style.cornerRadius
                     color: "transparent"
                     border.width: Style.space(2)
-                    border.color: Color.accent
+                    border.color: Commons.Color.accent
                     visible: root.altPath === mediaThumb.modelData.path
                   }
                 }
@@ -995,7 +996,7 @@ Panel {
               height: visible ? implicitHeight : 0
               implicitHeight: altEditorColumn.implicitHeight + Style.space(8)
               radius: Style.cornerRadius
-              color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+              color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
 
               Column {
                 id: altEditorColumn
@@ -1022,7 +1023,7 @@ Panel {
                     id: altCounter
                     text: root.altDraft.length + "/" + root.mediaDescriptionLimit
                     color: root.altDraft.length >= root.mediaDescriptionLimit
-                      ? Color.urgent
+                      ? Commons.Color.urgent
                       : Qt.darker(root.contentForeground, 1.7)
                     font.family: root.contentFontFamily
                     font.pixelSize: Style.font.caption
@@ -1100,7 +1101,7 @@ Panel {
                   width: parent.width
                   visible: root.altError !== ""
                   text: root.altError
-                  color: Color.urgent
+                  color: Commons.Color.urgent
                   wrapMode: Text.WordWrap
                   font.family: root.contentFontFamily
                   font.pixelSize: Style.font.caption
@@ -1155,7 +1156,7 @@ Panel {
                   anchors.verticalCenter: parent.verticalCenter
                   visible: root.postError !== ""
                   text: root.postError
-                  color: Color.urgent
+                  color: Commons.Color.urgent
                   font.family: root.contentFontFamily
                   font.pixelSize: Style.font.caption
                 }
@@ -1167,7 +1168,7 @@ Panel {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.composerLength + "/" + root.maxCharacters
                 color: root.composerLength >= root.maxCharacters
-                  ? Color.urgent
+                  ? Commons.Color.urgent
                   : Qt.darker(root.contentForeground, 1.7)
                 font.family: root.contentFontFamily
                 font.pixelSize: Style.font.caption
@@ -1209,7 +1210,7 @@ Panel {
             visible: root.authed && !root.loadingFeed && root.feedError !== ""
             width: parent.width
             text: root.feedError
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: root.contentFontFamily
             font.pixelSize: Style.font.caption
             wrapMode: Text.WordWrap
@@ -1257,7 +1258,7 @@ Panel {
                 height: statusColumn.implicitHeight + Style.space(12)
                 implicitHeight: statusColumn.implicitHeight + Style.space(12)
                 radius: Style.cornerRadius
-                color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+                color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
 
                 Column {
                   id: statusColumn
@@ -1345,7 +1346,7 @@ Panel {
                     text: Model.statusRichText(
                       statusDelegate.status,
                       String(root.contentForeground),
-                      String(Color.accent))
+                      String(Commons.Color.accent))
                     color: root.contentForeground
                     font.family: root.contentFontFamily
                     font.pixelSize: Style.font.body
@@ -1391,7 +1392,7 @@ Panel {
                         width: mediaGrid.cellWidth
                         height: mediaGrid.cellHeight
                         radius: Style.cornerRadius
-                        color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+                        color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
                         clip: true
 
                         Image {
@@ -1423,7 +1424,7 @@ Panel {
                     // card below it down by an empty gap.
                     height: statusDelegate.cardVisible ? Style.space(150) : 0
                     radius: Style.cornerRadius
-                    color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+                    color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
                     clip: true
 
                     Image {
@@ -1479,7 +1480,7 @@ Panel {
                     PanelActionButton {
                       iconText: "\uf079"
                       tooltipText: statusDelegate.status.reblogged ? "Unreblog" : "Reblog"
-                      foreground: statusDelegate.status.reblogged ? Color.accent : root.contentForeground
+                      foreground: statusDelegate.status.reblogged ? Commons.Color.accent : root.contentForeground
                       fontFamily: root.contentFontFamily
                       onClicked: root.toggleReblog(statusDelegate.status)
                     }
@@ -1487,7 +1488,7 @@ Panel {
                     PanelActionButton {
                       iconText: "\uf004"
                       tooltipText: statusDelegate.status.favourited ? "Unfavourite" : "Favourite"
-                      foreground: statusDelegate.status.favourited ? Color.accent : root.contentForeground
+                      foreground: statusDelegate.status.favourited ? Commons.Color.accent : root.contentForeground
                       fontFamily: root.contentFontFamily
                       onClicked: root.toggleFavourite(statusDelegate.status)
                     }
@@ -1495,7 +1496,7 @@ Panel {
                     PanelActionButton {
                       iconText: "\uf02e"
                       tooltipText: statusDelegate.status.bookmarked ? "Unbookmark" : "Bookmark"
-                      foreground: statusDelegate.status.bookmarked ? Color.accent : root.contentForeground
+                      foreground: statusDelegate.status.bookmarked ? Commons.Color.accent : root.contentForeground
                       fontFamily: root.contentFontFamily
                       onClicked: root.toggleBookmark(statusDelegate.status)
                     }

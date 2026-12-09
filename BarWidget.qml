@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -32,8 +33,8 @@ BarWidget {
     : "Mastodon: not logged in"
 
   readonly property color stateColor: authed
-    ? (bar ? bar.barForeground : Color.foreground)
-    : Color.urgent
+    ? (bar ? bar.barForeground : Commons.Color.foreground)
+    : Commons.Color.urgent
 
   function loadData() {
     loadProc.command = Model.loadCmd(root.helperScript)
@@ -190,8 +191,8 @@ BarWidget {
     if ("hostWidget" in target) target.hostWidget = root
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: vertical ? barSize : button.implicitWidth
+  implicitHeight: vertical ? button.implicitHeight : barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
